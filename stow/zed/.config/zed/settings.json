@@ -29,7 +29,7 @@
   "show_wrap_guides": true,
   "wrap_guides": [110],
   "terminal": {
-    "font_family": "Fira Code",
+    "font_family": "FiraCode Nerd Font",
   },
   "languages": {
     "Python": {

@@ -1,0 +1,114 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "diff_view_style": "split",
+  "cli_default_open_behavior": "new_window",
+  "project_panel": {
+    "dock": "left",
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "git_panel": {
+    "dock": "left",
+  },
+  "show_wrap_guides": true,
+  "wrap_guides": [110],
+  "terminal": {
+    "font_family": "Fira Code",
+  },
+  "languages": {
+    "Python": {
+      "language_servers": ["ty", "!basedpyright", "ruff"],
+    },
+    "TypeScript": {
+      "formatter": {
+        "language_server": { "name": "biome" },
+      },
+      "prettier": { "allowed": false },
+    },
+    "TSX": {
+      "formatter": {
+        "language_server": { "name": "biome" },
+      },
+      "prettier": { "allowed": false },
+    },
+    "JavaScript": {
+      "formatter": {
+        "language_server": { "name": "biome" },
+      },
+      "prettier": { "allowed": false },
+    },
+  },
+  "format_on_save": "on",
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": true,
+  },
+  "relative_line_numbers": "enabled",
+  "gutter": {
+    "line_numbers": true,
+  },
+  "minimap": {
+    "show": "never",
+  },
+  "buffer_font_fallbacks": ["Fira Code Retina", "Consolas"],
+  "buffer_font_family": "Iosevka Custom",
+  "file_types": {},
+  "vim_mode": true,
+  "base_keymap": "VSCode",
+  "icon_theme": "Catppuccin Mocha",
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "dark",
+    "light": "Gruvbox Light",
+    "dark": "Catppuccin Mocha",
+  },
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "inlayHints": {
+            "parameterNames": { "enabled": "literals" },
+            "parameterTypes": { "enabled": false },
+            "variableTypes": { "enabled": false },
+            "propertyDeclarationTypes": { "enabled": true },
+            "functionLikeReturnTypes": { "enabled": true },
+            "enumMemberValues": { "enabled": true },
+          },
+          "referencesCodeLens": { "enabled": true },
+          "implementationsCodeLens": { "enabled": true },
+        },
+      },
+    },
+    "tailwindcss-language-server": {
+      "settings": {
+        "classAttributes": ["class", "className", "cn", "cva"],
+      },
+    },
+    "tombi": {
+      "settings": {
+        "lsp": {
+          "goto-type-definition": {
+            "enabled": false,
+          },
+        },
+      },
+    },
+  },
+}

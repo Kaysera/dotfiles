@@ -269,6 +269,11 @@ minHeight = 240.0
 minWidth = 360.0
 
 [[appRules]]
+assignToWorkspace = "1"
+bundleId = "net.imput.helium"
+id = "8DA66EAF-CE34-4D7D-9375-B74ED5D0DDDC"
+
+[[appRules]]
 bundleId = "com.apple.Safari"
 id = "81426D13-C1A5-475E-AFBC-00BBA05042D0"
 minHeight = 220.0
@@ -348,6 +353,16 @@ id = "5B0A09B5-99BE-40A2-A353-5C2625ACBA48"
 assignToWorkspace = "8"
 bundleId = "notion.id"
 id = "63D1BADC-D3E5-4182-A4FD-514EFFEB6981"
+
+[[appRules]]
+assignToWorkspace = "3"
+bundleId = "com.superlogical.rex"
+id = "A9042101-7E0D-41ED-85E7-9A600B943D9B"
+
+[[appRules]]
+assignToWorkspace = "6"
+bundleId = "net.imput.helium.app.kjgfgldnnfoeklkmfkjfagphfepbbdan"
+id = "438E0228-81CD-48C6-AD14-E4850EA19F37"
 
 [[appRules]]
 bundleId = "com.bitwarden.desktop"
@@ -1209,10 +1224,6 @@ id = "toggleShellWidget.hidden-bar"
 [[hotkeys]]
 binding = "Unassigned"
 id = "toggleShellWidget.media"
-
-[[hotkeys]]
-binding = "Unassigned"
-id = "toggleShellWidget.notifications"
 
 [[hotkeys]]
 binding = "Unassigned"

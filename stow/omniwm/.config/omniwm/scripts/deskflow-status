@@ -1,0 +1,15 @@
+#!/bin/bash
+# Pushes Deskflow's connection state to the OmniShell bar as ctx.data.vars.deskflow.
+# Re-sent every tick because shell vars are lost when OmniWM restarts.
+
+while true; do
+    if ! /usr/bin/pgrep -q deskflow-core; then
+        state=off
+    elif /usr/sbin/lsof -nP -a -c deskflow-core -iTCP -sTCP:ESTABLISHED >/dev/null 2>&1; then
+        state=connected
+    else
+        state=disconnected
+    fi
+    /opt/homebrew/bin/omniwmctl shell set deskflow "$state" >/dev/null 2>&1
+    sleep 5
+done

@@ -4,7 +4,7 @@
 theme = "catppuccin"
 leading = ["apple-menu", "workspaces", "scratchpads"]
 center = ["active-window"]
-trailing = ["slack", "media", "volume", "wifi", "battery-details", "control-center", "system-stats", "clock"]
+trailing = ["deskflow", "slack", "media", "volume", "wifi", "battery-details", "control-center", "system-stats", "clock"]
 hiddenBarWidget = "hidden-bar"
 systemStatsWidget = "system-stats"
 

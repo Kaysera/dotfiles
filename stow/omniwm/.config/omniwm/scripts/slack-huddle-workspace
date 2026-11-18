@@ -1,0 +1,26 @@
+#!/bin/bash
+# OmniWM only honours assignToWorkspace while an app has no tracked windows, so a
+# Slack huddle opened next to the main window stays where it was created.
+# Applying the rules explicitly to each new Slack window moves it to the
+# workspace its rule names (huddle -> 4, via the titleRegex rule).
+
+omniwmctl=/opt/homebrew/bin/omniwmctl
+known=""
+seeded=false
+
+"$omniwmctl" subscribe windows-changed --reconnect --format ndjson |
+while read -r event; do
+    [[ $event == *'"kind":"event"'* ]] || continue
+    ids=$(/usr/bin/jq -r '.result.payload.windows[]
+        | select(.app.bundleId == "com.tinyspeck.slackmacgap") | .id' <<<"$event") || continue
+    if $seeded; then
+        for id in $ids; do
+            [[ " $known " == *" $id "* ]] && continue
+            # Give Slack a moment to set the huddle window's title before matching.
+            sleep 1
+            "$omniwmctl" rule apply --window "$id" >/dev/null 2>&1
+        done
+    fi
+    known=$(echo $ids)
+    seeded=true
+done

@@ -23,7 +23,7 @@ function render(ctx)
             props.gap = if vertical then 2 * scale else nil
             props[2] = ui.box{ w = 5 * scale, h = 5 * scale, radius = 2.5 * scale, fill = event.color }
             if not vertical then
-                props[3] = look.text{ text = event.title, size = 13 * scale, maxWidth = 140 * scale }
+                props[3] = look.text{ text = event.title, size = 13 * scale, maxWidth = (tonumber((ctx.data.settings or {}).maxWidth) or 100) * scale }
                 props[4] = look.text{ text = event.countdown, size = 13 * scale, color = "secondaryForeground" }
             end
         end

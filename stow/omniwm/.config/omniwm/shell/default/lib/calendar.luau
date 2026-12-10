@@ -7,6 +7,7 @@ local actions = require("./actions")
 local calendar = {}
 local SOON = 12 * 3600
 local AGENDA = 6
+local NEXT_EVENT_LEAD = 5
 local PRECISE_POINTS_PER_STEP = 12
 local PREVIOUS = "calendar month previous"
 local NEXT = "calendar month next"
@@ -46,14 +47,30 @@ function calendar.state(ctx)
         return state
     end
     local now = ctx.data.seconds
+    local lead = (tonumber((ctx.data.settings or {}).nextEventLead) or NEXT_EVENT_LEAD) * 60
+    local shown
     for _, event in data.events do
-        if not event.allDay and event["end"] > now then
-            if event.start - now < SOON then
-                state.event = { title = event.title, color = event.color,
-                    countdown = countdown(now, event) or event.time }
+        if event.allDay or event["end"] <= now then
+            continue
+        end
+        if not shown then
+            if event.start - now >= SOON then
+                break
+            end
+            shown = event
+            if event.start > now then
+                break
+            end
+        elseif event.start > now then
+            if event.start - now <= lead then
+                shown = event
             end
             break
         end
+    end
+    if shown then
+        state.event = { title = shown.title, color = shown.color,
+            countdown = countdown(now, shown) or shown.time }
     end
     return state
 end

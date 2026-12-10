@@ -2,7 +2,9 @@
 # OmniWM only honours assignToWorkspace while an app has no tracked windows, so a
 # Slack huddle opened next to the main window stays where it was created.
 # Applying the rules explicitly to each new Slack window moves it to the
-# workspace its rule names (huddle -> 4, via the titleRegex rule).
+# workspace its rule names: the main window ("[Main]" in its title) -> 9, any
+# other window -> 4. Once someone joins, the huddle window is titled after them,
+# so it can't be matched by a "huddle" title.
 
 omniwmctl=/opt/homebrew/bin/omniwmctl
 known=""
